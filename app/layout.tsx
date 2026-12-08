@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ActiveThemeProvider } from "@/components/active-theme";
 import { ThemeTransitionHandler } from "@/components/theme-transition-handler";
 import { AuthProvider } from "@/components/auth-provider";
+import { GoogleAuthProvider } from "@/components/google-oauth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { cookies } from "next/headers";
 import { cn } from "@/lib/utils";
@@ -65,10 +66,12 @@ export default async function RootLayout({
         >
           <ThemeTransitionHandler />
           <ActiveThemeProvider initialTheme={activeThemeValues}>
-            <AuthProvider>
-              {children}
-              <Toaster />
-            </AuthProvider>
+            <GoogleAuthProvider>
+              <AuthProvider>
+                {children}
+                <Toaster />
+              </AuthProvider>
+            </GoogleAuthProvider>
           </ActiveThemeProvider>
         </ThemeProvider>
       </body>

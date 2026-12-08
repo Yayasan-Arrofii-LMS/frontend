@@ -26,6 +26,17 @@ export interface LoginData {
   resetToken?: string;
 }
 
+export interface GoogleAuthData {
+  token: string;
+  role: string;
+  username: string;
+  email: string;
+  name: string;
+  isNewUser: boolean;
+}
+
+export type GoogleAuthResponse = AuthResponse<GoogleAuthData>;
+
 export interface VerifyOTPData {
   reset_token?: string; // Token akan ada jika dari forgot password flow
 }
@@ -69,6 +80,29 @@ export async function login(data: {
 
   if (!result.success) {
     throw new Error(result.message || "Failed to login");
+  }
+
+  return result;
+}
+
+// Login or register via Google OAuth
+export async function loginWithGoogle(
+  idToken: string
+): Promise<GoogleAuthResponse> {
+  const response = await fetch(`/api/auth/google`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ idToken }),
+  });
+
+  const result: GoogleAuthResponse = await response.json().catch(() => ({
+    success: false,
+    message: "Gagal memproses respons autentikasi Google",
+    data: null as unknown as GoogleAuthData,
+  }));
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Gagal masuk dengan Google");
   }
 
   return result;

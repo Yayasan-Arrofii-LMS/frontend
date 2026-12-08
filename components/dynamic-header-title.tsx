@@ -6,7 +6,10 @@ import { useMemo } from "react"
 const pageTitles: Record<string, string> = {
   "/dashboard": "Dasbor",
   "/teacher": "Guru",
+  "/teacher-applications": "Pengajuan Guru",
   "/class": "Kelas",
+  "/course": "Kelas",
+  "/workshop": "Workshop",
 }
 
 export function DynamicHeaderTitle() {

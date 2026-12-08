@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { resetPassword } from "@/lib/api/auth";
 import { toast } from "sonner";
 
@@ -24,6 +24,7 @@ export function ResetPasswordForm({
   ...props
 }: React.ComponentProps<typeof Card>) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [resetToken, setResetToken] = useState("");
   const [formData, setFormData] = useState({
@@ -33,15 +34,17 @@ export function ResetPasswordForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    // Get reset token from session storage
-    const token = sessionStorage.getItem("reset_token");
+    const tokenFromUrl = searchParams.get("token");
+    const tokenFromStorage = sessionStorage.getItem("reset_token");
+    const token = tokenFromUrl || tokenFromStorage;
+
     if (token) {
       setResetToken(token);
     } else {
       toast.error("Token reset tidak ditemukan. Silakan coba lagi.");
       router.push("/forgot-password");
     }
-  }, [router]);
+  }, [router, searchParams]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};

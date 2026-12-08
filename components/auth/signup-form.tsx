@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { register } from "@/lib/api/auth";
+import { GoogleAuthButton } from "./google-auth-button";
 import { toast } from "sonner";
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
@@ -26,6 +27,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const searchParams = useSearchParams();
   const from = searchParams.get("from");
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     username: "",
@@ -34,6 +36,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     passwordConfirmation: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const isBusy = isLoading || isGoogleLoading;
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -128,7 +132,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 placeholder="Sekolah Alam"
                 value={formData.name}
                 onChange={handleChange}
-                disabled={isLoading}
+                disabled={isBusy}
                 required
               />
               {errors.name && (
@@ -145,7 +149,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 placeholder="sekolahalam"
                 value={formData.username}
                 onChange={handleChange}
-                disabled={isLoading}
+                disabled={isBusy}
                 required
               />
               {errors.username && (
@@ -162,7 +166,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 placeholder="sekolah@alam.com"
                 value={formData.email}
                 onChange={handleChange}
-                disabled={isLoading}
+                disabled={isBusy}
                 required
               />
               {errors.email ? (
@@ -182,7 +186,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 type="password"
                 value={formData.password}
                 onChange={handleChange}
-                disabled={isLoading}
+                disabled={isBusy}
                 required
               />
               {errors.password ? (
@@ -204,7 +208,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 type="password"
                 value={formData.passwordConfirmation}
                 onChange={handleChange}
-                disabled={isLoading}
+                disabled={isBusy}
                 required
               />
               {errors.passwordConfirmation ? (
@@ -219,18 +223,15 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
             </Field>
             <FieldGroup>
               <Field>
-                <Button type="submit" disabled={isLoading}>
+                <Button type="submit" disabled={isBusy} className="w-full">
                   {isLoading ? "Membuat Akun..." : "Buat Akun"}
                 </Button>
-                <Button
-                  variant="outline"
-                  type="button"
-                  disabled={true}
-                  className="opacity-50 cursor-not-allowed"
-                >
-                  Daftar dengan Google
-                </Button>
-                <FieldDescription className="px-6 text-center">
+                <GoogleAuthButton
+                  mode="signup"
+                  disabled={isLoading}
+                  onLoadingChange={setIsGoogleLoading}
+                />
+                <FieldDescription className="px-6 text-center pt-1">
                   Sudah punya akun?{" "}
                   <Link href={from ? `/login?from=${encodeURIComponent(from)}` : "/login"}>
                     Masuk

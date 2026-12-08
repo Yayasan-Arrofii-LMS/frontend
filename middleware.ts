@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // Routes admin/teacher yang akan menampilkan 404 jika tidak ada token (untuk keamanan)
-const adminTeacherRoutes = ["/dashboard", "/course", "/teacher", "/workshop"];
+const adminTeacherRoutes = ["/dashboard", "/course", "/teacher", "/teacher-applications", "/workshop"];
 
 // Routes user yang akan redirect ke login jika tidak ada token
 const userProtectedRoutes = ["/my-classes", "/profile", "/settings"];

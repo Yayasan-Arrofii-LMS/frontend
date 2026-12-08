@@ -37,6 +37,11 @@ export async function GET(request: NextRequest) {
           email: profileData.email,
           username: profileData.username,
           role: profileData.role,
+          authProvider: profileData.authProvider ?? "local",
+          hasPassword:
+            typeof profileData.hasPassword === "boolean"
+              ? profileData.hasPassword
+              : true,
           profilePicture: profileData.profileImage,
           avatar: profileData.profileImage,
           createdAt: profileData.createdAt,

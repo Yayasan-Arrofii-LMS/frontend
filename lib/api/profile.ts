@@ -1,5 +1,7 @@
 // API client untuk profile endpoints
 
+export type AuthProviderType = "local" | "google";
+
 export interface ProfileData {
   id: string;
   email: string;
@@ -7,6 +9,8 @@ export interface ProfileData {
   name: string;
   profileImage: string;
   role: string;
+  authProvider?: AuthProviderType;
+  hasPassword?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -110,7 +114,7 @@ export async function changeUserPassword(data: {
   const API_BASE_URL =
     process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3001/api/v1";
 
-  const response = await fetch(`${API_BASE_URL}/change-password`, {
+  const response = await fetch(`${API_BASE_URL}/profile/change-password`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

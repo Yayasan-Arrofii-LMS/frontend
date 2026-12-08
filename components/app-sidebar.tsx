@@ -6,6 +6,7 @@ import {
   IconChartBar,
   IconDashboard,
   IconListDetails,
+  IconUserPlus,
 } from "@tabler/icons-react";
 
 import { NavMain } from "@/components/nav-main";
@@ -34,6 +35,11 @@ const data = {
       title: "Guru",
       url: "/teacher",
       icon: IconListDetails,
+    },
+    {
+      title: "Pengajuan Guru",
+      url: "/teacher-applications",
+      icon: IconUserPlus,
     },
     {
       title: "Kelas",

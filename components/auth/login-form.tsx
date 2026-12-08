@@ -20,6 +20,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { login, setAuthToken } from "@/lib/api/auth";
+import { GoogleAuthButton } from "./google-auth-button";
 import { toast } from "sonner";
 
 export function LoginForm({
@@ -29,11 +30,14 @@ export function LoginForm({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [formData, setFormData] = useState({
     usernameoremail: "",
     password: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const isBusy = isLoading || isGoogleLoading;
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -156,7 +160,7 @@ export function LoginForm({
                   placeholder="sekolah@alam.com atau sekolahalam"
                   value={formData.usernameoremail}
                   onChange={handleChange}
-                  disabled={isLoading}
+                  disabled={isBusy}
                   required
                 />
                 {errors.usernameoremail && (
@@ -180,7 +184,7 @@ export function LoginForm({
                   type="password"
                   value={formData.password}
                   onChange={handleChange}
-                  disabled={isLoading}
+                  disabled={isBusy}
                   required
                 />
                 {errors.password && (
@@ -190,18 +194,15 @@ export function LoginForm({
                 )}
               </Field>
               <Field>
-                <Button type="submit" disabled={isLoading}>
+                <Button type="submit" disabled={isBusy} className="w-full">
                   {isLoading ? "Masuk..." : "Masuk"}
                 </Button>
-                <Button
-                  variant="outline"
-                  type="button"
-                  disabled={true}
-                  className="opacity-50 cursor-not-allowed"
-                >
-                  Masuk dengan Google
-                </Button>
-                <FieldDescription className="text-center">
+                <GoogleAuthButton
+                  mode="signin"
+                  disabled={isLoading}
+                  onLoadingChange={setIsGoogleLoading}
+                />
+                <FieldDescription className="text-center pt-1">
                   Belum punya akun?{" "}
                   <Link href={searchParams.get("from") ? `/register?from=${encodeURIComponent(searchParams.get("from")!)}` : "/register"}>
                     Daftar

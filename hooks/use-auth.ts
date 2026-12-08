@@ -10,6 +10,8 @@ export interface User {
   username: string;
   role: string;
   profilePicture?: string | null;
+  authProvider?: "local" | "google";
+  hasPassword?: boolean;
 }
 
 export function useAuth() {
@@ -60,6 +62,11 @@ export function useAuth() {
             username: userInfo?.username || result.data.username || "",
             role: result.data.role || userInfo?.role || "Student",
             profilePicture: result.data.avatar || result.data.profilePicture || null,
+            authProvider: result.data.authProvider === "google" ? "google" : "local",
+            hasPassword:
+              typeof result.data.hasPassword === "boolean"
+                ? result.data.hasPassword
+                : true,
           });
         }
       } else {
