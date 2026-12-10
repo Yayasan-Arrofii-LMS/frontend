@@ -48,7 +48,6 @@ import {
 } from "lucide-react";
 
 export default function HomePage() {
-  const currentYear = new Date().getFullYear();
   const { isLoading, isAuthenticated } = useAuth();
   const [classes, setClasses] = useState<Class[]>([]);
   const [isLoadingClasses, setIsLoadingClasses] = useState(true);
@@ -683,21 +682,6 @@ export default function HomePage() {
           </div>
         </Reveal>
       </section>
-
-      {/* =========================================================
-          SECTION G: FOOTER
-          ========================================================= */}
-      <footer className="border-t border-border/60 bg-muted/20 px-4 py-8">
-        <Reveal direction="none" delay={50}>
-          <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted-foreground">
-            <div className="flex items-center gap-2 font-medium text-foreground">
-              <GraduationCap className="h-4 w-4 text-primary" />
-              <span>Sekolah Alam LMS</span>
-            </div>
-            <p>&copy; {currentYear} Sekolah Alam. Seluruh hak cipta dilindungi.</p>
-          </div>
-        </Reveal>
-      </footer>
 
       {/* =========================================================
           DIALOGS & MODALS (PRESERVED LOGIC)

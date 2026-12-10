@@ -2,8 +2,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { GraduationCap, Target, Users, Heart } from "lucide-react";
 
 export default function AboutPage() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mx-auto max-w-4xl">
@@ -110,10 +108,6 @@ export default function AboutPage() {
           </p>
         </div>
       </div>
-
-      <footer className="mt-16 border-t pt-8 text-center text-sm text-muted-foreground">
-        <p>&copy; {currentYear} Sekolah Alam. Hak cipta dilindungi.</p>
-      </footer>
     </div>
   );
 }

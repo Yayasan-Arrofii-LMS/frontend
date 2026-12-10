@@ -1,4 +1,5 @@
 import { PublicNavbar } from "@/components/public-navbar";
+import { Footer } from "@/components/Footer";
 import { verifyUserRole } from "@/lib/server/auth";
 import { notFound } from "next/navigation";
 import React from "react";
@@ -20,11 +21,12 @@ export default async function TeacherLayout({
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <PublicNavbar />
-      <main className="container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 py-8">
         {children}
       </main>
+      <Footer />
     </div>
   );
 }
